@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}<h2>{{t(title)}}</h2><div class=grid>{% for l,v in cards %}<div class=card><div>{{t(l)}}</div><div class=big>{{v}}</div></div>{% endfor %}</div>
+{% if home %}<h3>{{t('Services')}}</h3><div class=grid>{% for s,n,i in cats %}<a href="/services?cat={{s}}"><span>{{i}}</span>{{n}}</a>{% endfor %}</div>
+{% else %}<p><a href="/admin/deposits">{{t('Deposit')}}</a> · <a href="/admin/orders">{{t('Orders')}}</a> · <a href="/admin/tickets">{{t('Support')}}</a> · <a href="/admin/users">Users</a> · <a href="/admin/services">{{t('Services')}}</a> · <a href="/admin/settings">Settings</a></p>{% endif %}{% endblock %}

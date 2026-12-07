@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block c %}<h2>{{title}}</h2>{% for u,l in links or [] %}<a href="{{u}}">{{t(l)}}</a> {% endfor %}<div class="card tw"><table><tr>{% for h in head %}<th>{{t(h)}}</th>{% endfor %}</tr>{% for r in rows %}<tr>{% for c in r %}<td>{{c}}</td>{% endfor %}</tr>{% endfor %}</table></div>
+{% if addform %}<h3>+</h3><form method=post class=f><input type=hidden name=csrf value="{{csrf}}">{% for n,ty,l in addform %}<label>{{t(l)}}<input name={{n}} type={{ty}} required></label>{% endfor %}<button class=p>{{t('Save')}}</button></form>{% endif %}{% endblock %}

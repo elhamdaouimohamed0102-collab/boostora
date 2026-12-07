@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}<h2>#{{tk.id}} {{tk.subject}} — {{tk.status}}</h2>{% if is_staff %}{% for s in ['open','pending','answered','resolved','closed'] %}{{sbtn(s)}}{% endfor %}{% endif %}
+{% for m in msgs %}<div class=card style="margin:10px 0"><b>{{m.email}}{% if m.staff %} (staff){% endif %}</b><p style="white-space:pre-line">{{m.body}}</p></div>{% endfor %}
+<form method=post class=f><input type=hidden name=csrf value="{{csrf}}"><textarea name=body rows=4 required></textarea><button class=p>{{t('Send')}}</button></form>{% endblock %}
